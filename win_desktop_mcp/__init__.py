@@ -1,3 +1,3 @@
-"""win-desktop-mcp: Lightweight Windows Desktop Control MCP Server."""
+"""win-desktop-mcp v2.0: Advanced Windows Desktop Control MCP Server."""
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"

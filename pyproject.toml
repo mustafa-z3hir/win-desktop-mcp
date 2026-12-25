@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "win-desktop-mcp"
-version = "1.0.0"
-description = "Lightweight, allowlist-guarded Windows Desktop Control MCP Server (Win32 API + JSON-RPC 2.0)"
+version = "2.0.0"
+description = "Windows Desktop Control MCP Server — 23 tools with Win32 API, UI Automation, batch execution, multi-monitor, allowlist/blocklist, and JSONL audit log"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
