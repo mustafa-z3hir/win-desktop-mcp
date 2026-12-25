@@ -177,8 +177,10 @@ def handle_request(req: dict[str, Any], policy: SafetyPolicy) -> dict[str, Any] 
                 "serverInfo": {"name": "win-desktop-mcp", "version": __version__},
             },
         }
-    if method == "notifications/initialized":
+    if method == "notifications/initialized" or (req_id is None and method.startswith("notifications/")):
         return None
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
@@ -209,6 +211,10 @@ def handle_request(req: dict[str, Any], policy: SafetyPolicy) -> dict[str, Any] 
 
 
 def main() -> None:
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     policy = SafetyPolicy.from_env()
     for line in sys.stdin:
         line = line.strip()
